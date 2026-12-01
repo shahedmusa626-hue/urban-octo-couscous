@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.M. Rajlur Rashid | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090817;
+    --panel: #15132d;
+    --cyan: #50eaff;
+    --pink: #ff4fd8;
+    --text: #f4f1ff;
+    --muted: #aaa5c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 20%, #44207855, transparent 40%),
+        radial-gradient(circle at 85% 70%, #006b8050, transparent 40%);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #090817dd;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+    z-index: 100;
+}
+
+.logo {
+    font-family: Orbitron, sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 18px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 7%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 100px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-family: Orbitron, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, var(--cyan), #a58aff, var(--pink));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.role {
+    color: var(--muted);
+    margin-top: 20px;
+    font-size: 21px;
+}
+
+.role span {
+    color: var(--cyan);
+}
+
+.intro {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-top: 20px;
+    max-width: 520px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 13px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    color: #090817;
+    background: linear-gradient(100deg, var(--cyan), #a58aff);
+}
+
+.secondary {
+    color: white;
+    border: 1px solid #ffffff35;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #50eaff40;
+}
+
+.photo-frame {
+    width: min(350px, 85vw);
+    margin: auto;
+    padding: 10px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, var(--cyan), #7352ff, var(--pink));
+    box-shadow: 0 0 50px #7352ff40;
+    transform: rotate(2deg);
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    50% {
+        transform: translateY(-12px) rotate(-1deg);
+    }
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 15px;
+}
+
+.photo-label {
+    color: var(--cyan);
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    padding: 14px 5px 5px;
+    text-align: center;
+}
+
+section {
+    padding: 100px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--pink);
+    font-family: Orbitron, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 30px;
+}
+
+h2 span {
+    color: var(--cyan);
+}
+
+.panel {
+    background: linear-gradient(145deg, #191632, #100f24);
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 25px #50eaff10;
+}
+
+.panel p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.info {
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.info strong {
+    display: block;
+    color: var(--cyan);
+    margin-bottom: 7px;
+}
+
+.info small {
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #ffffff18;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 25px #50eaff20;
+}
+
+.icon {
+    font-size: 28px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.education h3 {
+    margin-bottom: 12px;
+}
+
+.education p {
+    margin-top: 7px;
+}
+
+.goals {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.goal {
+    padding: 16px;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    color: var(--muted);
+}
+
+.goal span {
+    color: var(--cyan);
+    margin-right: 10px;
+}
+
+.contact {
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    padding: 60px 20px;
+    margin-bottom: 80px;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 15px auto 25px;
+    line-height: 1.8;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #ffffff30;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #ffffff15;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #090817;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-image {
+        order: 0;
+    }
+
+    .intro {
+        margin: 20px auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 520px) {
+    main {
+        padding: 0 6%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .goals {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-frame img {
+        height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">R<span>.</span>RASHID</div>
+
+    <nav id="nav">
+        <a href="#about">ABOUT</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#interests">INTERESTS</a>
+        <a href="#goals">GOALS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+
+        <h1>
+            K.M. Rajlur<br>
+            <span class="gradient">Rashid.</span>
+        </h1>
+
+        <div class="role">
+            I'm into <span id="typing">football</span>
+        </div>
+
+        <p class="intro">
+            Student, football enthusiast and lifelong learner.
+            This is my digital space — a place to share my interests,
+            ambitions and personal journey.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn primary">EXPLORE MY WORLD ↗</a>
+            <a href="#contact" class="btn secondary">CONTACT ME</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <div class="photo-frame">
+            <img src="profile.jpg" alt="Portrait of K.M. Rajlur Rashid"
+                 onerror="this.alt='Please add profile.jpg to your website folder';">
+            <div class="photo-label">✦ DIGITAL IDENTITY / 001</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="reveal" id="about">
+
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2>A little <span>about me.</span></h2>
+
+    <div class="panel">
+
+        <p>
+            Hey, I'm K.M. Rajlur Rashid.
+            I'm a student at Rajshahi Cantonment Public School and College.
+            I enjoy learning new things, challenging myself and developing
+            new skills. Whether on the football field, at the gym or
+            exploring technology, I believe in consistency and personal growth.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info">
+                <strong>Age</strong>
+                <small>18</small>
+            </div>
+
+            <div class="info">
+                <strong>Height</strong>
+                <small>5 feet 9 inches</small>
+            </div>
+
+            <div class="info">
+                <strong>Section</strong>
+                <small>Tagar</small>
+            </div>
+
+            <div class="info">
+                <strong>House</strong>
+                <small>Dharla</small>
+            </div>
+
+            <div class="info">
+                <strong>Roll</strong>
+                <small>322</small>
+            </div>
+
+            <div class="info">
+                <strong>Institution</strong>
+                <small>Rajshahi Cantonment Public School and College</small>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="reveal" id="education">
+
+    <div class="section-label">02 / MY ACADEMIC JOURNEY</div>
+    <h2>My <span>education.</span></h2>
+
+    <div class="panel education">
+
+        <h3>Rajshahi Cantonment Public School and College</h3>
+
+        <p>
+            <strong style="color:var(--cyan)">2015 — The Beginning</strong><br>
+            Started my academic journey at this institution in 2015,
+            beginning a long chapter of learning, friendships and growth.
+        </p>
+
+        <br>
+
+        <p>
+            <strong style="color:var(--cyan)">College — Continuing the Journey</strong><br>
+            Continued my education into the college section at the same
+            institution, building upon years of knowledge and experiences.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTERESTS -->
+<section class="reveal" id="interests">
+
+    <div class="section-label">03 / MY INTERESTS</div>
+    <h2>Beyond the <span>classroom.</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">⚽</div>
+            <h3>Football — Centre-Back</h3>
+            <p>
+                Football is more than a game to me. As a centre-back,
+                I value defensive awareness, positioning, communication
+                and teamwork. I stay dedicated to improving my game
+                and giving my best for the team.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏋️</div>
+            <h3>Fitness</h3>
+            <p>
+                Building consistency, strength and discipline
+                through regular training and continuous improvement.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>Gaming</h3>
+            <p>
+                Exploring virtual worlds, enjoying challenges
+                and discovering new games.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Technology</h3>
+            <p>
+                Interested in computers, digital creativity
+                and modern technology.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Learning</h3>
+            <p>
+                Always curious about new ideas, useful skills
+                and different perspectives.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Personal Growth</h3>
+            <p>
+                Taking on challenges, developing discipline
+                and working towards meaningful goals.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GOALS -->
+<section class="reveal" id="goals">
+
+    <div class="section-label">04 / LOOKING AHEAD</div>
+    <h2>What keeps me <span>moving.</span></h2>
+
+    <div class="panel goals">
+
+        <div class="goal"><span>✦</span>Keep learning and improving</div>
+        <div class="goal"><span>✦</span>Stay disciplined and consistent</div>
+        <div class="goal"><span>✦</span>Grow through football and fitness</div>
+        <div class="goal"><span>✦</span>Explore technology and creativity</div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+
+    <div class="section-label">05 / GET IN TOUCH</div>
+
+    <h2>Let's make <span>connections.</span></h2>
+
+    <p>
+        Thanks for visiting my portfolio.
+        Feel free to connect with me through Instagram or email.
+    </p>
+
+    <div class="socials">
+
+        <a href="mailto:km.rajlurrashid@gmail.com">
+            ✉ EMAIL
+        </a>
+
+        <a href="https://www.instagram.com/rajlur_rashid/"
+           target="_blank" rel="noopener noreferrer">
+            ◎ INSTAGRAM
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>K.M. RAJLUR RASHID</span> · BUILT WITH CURIOSITY
+</footer>
+
+<script>
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("open");
+});
+
+nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("open");
+    });
+});
+
+// Typing animation
+const words = ["football", "fitness", "technology", "new ideas"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const element = document.getElementById("typing");
+    const currentWord = words[wordIndex];
+
+    element.textContent = currentWord.substring(0, charIndex);
+
+    if (!deleting && charIndex < currentWord.length) {
+        charIndex++;
+    } else if (deleting && charIndex > 0) {
+        charIndex--;
+    } else if (!deleting) {
+        deleting = true;
+        setTimeout(typeEffect, 1000);
+        return;
+    } else {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+    }
+
+    setTimeout(typeEffect, deleting ? 55 : 110);
+}
+
+typeEffect();
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+</script>
+
+</body>
+</html>
